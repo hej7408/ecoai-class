@@ -72,10 +72,13 @@
   Eco.addGame('ecofarm', { name: '에코 농장', emoji: '🧑‍🌾', tag: '키우기 · 경영', desc: '씨앗을 심고 물을 주고 수확해요. 빗물통·퇴비·무당벌레로 농약 없는 친환경 농장을 키워요!', cat: '만들기',
     make() {
       const S = Eco.store.get(); S.farm = S.farm || { coin: 15, up: {}, harv: 0 };
-      const F = S.farm, box = h('div.gamebox'); const plots = Array.from({ length: 12 }, () => ({ s: 'empty' })); let sel = 'carrot'; let done = false;
+      const F = S.farm, box = h('div.gamebox'); const plots = F.plots = Array.isArray(F.plots) && F.plots.length === 12 ? F.plots : Array.from({ length: 12 }, () => ({ s: 'empty' })); let sel = 'carrot'; let done = false;
       const UP = { rain: ['🪣', '빗물통', 25, '물주기를 자동으로 해 줘요'], compost: ['🧺', '퇴비통', 30, '잔반 퇴비로 성장 속도 1.5배'], ladybug: ['🐞', '무당벌레', 20, '해충을 자동으로 잡아요'] };
       const info = h('div.note'), msg = h('div.small.muted'), pal = h('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }), gridEl = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '6px', margin: '8px 0' } }), ups = h('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } });
       const draw = () => {
+        /* 심은 작물도 없고 가장 싼 씨앗도 못 사면 → 씨앗 은행 지원 (게임이 멈추지 않게) */
+        const minSeed = Math.min(...Object.values(CROPS).map(c => c[1]));
+        if (F.coin < minSeed && plots.every(p => p.s === 'empty')) { F.coin = 12; Eco.store.save(); msg.textContent = '🤝 마을 씨앗 은행에서 씨앗값을 지원했어요! (🪙12)'; }
         info.innerHTML = ''; info.append('🪙 ', h('b', F.coin), ' · 수확 ', h('b', F.harv), '개 · 🎯 목표: 수확 12개 + 업그레이드 3개');
         pal.innerHTML = ''; Object.entries(CROPS).forEach(([k, c]) => pal.append(h('button.btn' + (sel === k ? '' : '.alt') + '.sm', { onclick: () => { sel = k; draw(); } }, c[0] + ' 씨앗 🪙' + c[1] + ' → 🪙' + c[2])));
         ups.innerHTML = ''; Object.entries(UP).forEach(([k, u]) => ups.append(F.up[k] ? h('span.chip', u[0] + ' ' + u[1] + ' ✔') : h('button.btn.alt.sm', { title: u[3], onclick: () => { if (F.coin < u[2]) return msg.textContent = '코인이 부족해요'; F.coin -= u[2]; F.up[k] = 1; Eco.store.save(); Eco.ui.sfx('coin'); msg.textContent = u[0] + ' ' + u[1] + ' 설치! ' + u[3]; draw(); } }, u[0] + ' ' + u[1] + ' 🪙' + u[2])));
@@ -85,9 +88,9 @@
       };
       const click = i => { const p = plots[i]; if (p.s === 'empty') { const c = CROPS[sel]; if (F.coin < c[1]) return msg.textContent = '씨앗값이 부족해요'; F.coin -= c[1]; plots[i] = { s: 'grow', k: sel, pr: 0, wet: !!F.up.rain }; Eco.ui.sfx('coin'); }
         else if (p.s === 'grow' && !p.wet) { p.wet = true; Eco.ui.sfx('coin'); } else if (p.s === 'ready') { F.coin += CROPS[p.k][2]; F.harv++; plots[i] = { s: 'empty' }; Eco.ui.sfx('coin'); Eco.store.save(); }
-        else if (p.s === 'bug') { p.s = 'grow'; msg.textContent = '🐛 해충을 손으로 잡았어요! 농약 없이도 가능해요.'; } draw(); };
-      const tmr = setInterval(() => { plots.forEach(p => { if (p.s === 'grow') { if (F.up.rain && !p.wet) p.wet = true; if (p.wet) { p.pr += 100 / (CROPS[p.k][3] * (F.up.compost ? .67 : 1)) / 2; if (p.pr >= 100) { p.s = 'ready'; } else if (!F.up.ladybug && Math.random() < .012) p.s = 'bug'; else if (F.up.ladybug && Math.random() < .004) { /* 무당벌레가 처리 */ } } } else if (p.s === 'bug') { p.pr -= 2; if (p.pr < 0) plots[plots.indexOf(p)] = { s: 'empty' }; } }); draw(); }, 500); Eco.onLeave(() => clearInterval(tmr));
-      box.append(info, pal, msg, gridEl, h('div.small', '🏗️ 업그레이드'), ups, h('div.small.muted', { style: { marginTop: '6px' } }, '💡 칸을 눌러 심기 → 물주기 → 수확! 🐛 해충은 눌러서 잡거나 🐞 무당벌레를 키워요. 코인과 업그레이드는 저장돼요.')); draw(); return box;
+        else if (p.s === 'bug') { p.s = 'grow'; msg.textContent = '🐛 해충을 손으로 잡았어요! 농약 없이도 가능해요.'; } draw(); Eco.store.save(); };
+      const tmr = setInterval(() => { plots.forEach(p => { if (p.s === 'grow') { if (F.up.rain && !p.wet) p.wet = true; if (p.wet) { p.pr += 100 / (CROPS[p.k][3] * (F.up.compost ? .67 : 1)) / 2; if (p.pr >= 100) { p.s = 'ready'; } else if (!F.up.ladybug && Math.random() < .012) p.s = 'bug'; else if (F.up.ladybug && Math.random() < .004) { /* 무당벌레가 처리 */ } } } else if (p.s === 'bug') { p.pr -= 2; if (p.pr < 0) plots[plots.indexOf(p)] = { s: 'empty' }; } }); draw(); }, 500); Eco.onLeave(() => { clearInterval(tmr); Eco.store.save(); });
+      box.append(info, pal, msg, gridEl, h('div.small', '🏗️ 업그레이드'), ups, h('div.small.muted', { style: { marginTop: '6px' } }, '💡 칸을 눌러 심기 → 물주기 → 수확! 🐛 해충은 눌러서 잡거나 🐞 무당벌레를 키워요. 코인·작물·업그레이드는 저장돼요.')); draw(); return box;
     } });
 
   /* ───── 4. 바다 청소 보트 ───── */
