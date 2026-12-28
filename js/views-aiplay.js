@@ -38,16 +38,16 @@
     const main = Eco.AIPLAY.filter(x => !x.extra), more = Eco.AIPLAY.filter(x => x.extra);
     const S = Eco.store.get(), doneN = Object.values(S.aiplay).filter(x => x.done).length;
     return h('div.fade-in',
-      h('div.hero', { style: { background: 'linear-gradient(135deg,#3a7bd5,#7b5cd6)' } }, h('h1', '🤖 AIplay 가이드북 · 부가 프로그램'),
+      Eco.hero('aiplay', h('h1', 'AIplay 가이드북 · 부가 프로그램'),
         h('p', 'Eco AI 3단계 ‘심화’ — 디지털교과서에서 체험한 내용을 생성형 AI·에듀테크·메타버스로 탐구·제작·실천해요. 원본 가이드북의 10개 AIplay 프로젝트와 활용 도구를 그대로 담았어요.'),
         h('div.stats', h('div.stat', h('b', doneN + '/' + Eco.AIPLAY.length), h('small', '체험 완료')), h('div.stat', h('b', Eco.AIPLAY.length), h('small', '도구·프로젝트')))),
-      h('div.section-title', h('h2', '📅 생태환경 계기교육 달력'), h('a.btn.alt.sm', { href: '#/days' }, '전체 ' + Eco.DAYS.length + '개 보기 ▶')),
+      h('div.section-title', h('h2', '생태환경 계기교육 달력'), h('a.btn.alt.sm', { href: '#/days' }, '전체 ' + Eco.DAYS.length + '개 보기 ▶')),
       h('p.small.muted', '가까운 계기교육일이에요. 날짜마다 이 앱의 활동과 AIplay 프로젝트를 연결해 두었어요.'),
       h('div.grid.g4', Eco.upcomingDays(4).map(dayCard)),
-      h('div.section-title', h('h2', '🧩 가이드북 AIplay 프로젝트 10선')), h('div.grid.g3', main.map(toolCard)),
-      h('div.section-title', h('h2', '🔧 함께 쓰는 에듀테크'), h('span.muted.small', '설명서 ‘AI·에듀테크 활용 예시’의 도구 + 게임형 퀴즈 에듀테크(카훗·블루킷·웨이그라운드)')), h('div.grid.g3', more.map(toolCard)),
-      h('div.section-title', h('h2', '🏆 입상작 모티브 추가 프로그램'), h('span.muted.small', '최근 생태환경교육·AI 에듀테크 입상 연구를 참고해 이 앱 안에서 바로 즐길 수 있게 만들었어요')),
-      h('div.grid.g2', Eco.EXTRA.map(x => h('a.tile', { href: x.route }, h('div.ic', x.emoji), h('h3', x.name), h('p', x.desc), h('small.muted', '📎 ' + x.ref)))),
+      h('div.section-title', h('h2', '가이드북 AIplay 프로젝트 10선')), h('div.grid.g3', main.map(toolCard)),
+      h('div.section-title', h('h2', '함께 쓰는 에듀테크'), h('span.muted.small', '설명서 ‘AI·에듀테크 활용 예시’의 도구 + 게임형 퀴즈 에듀테크(카훗·블루킷·웨이그라운드)')), h('div.grid.g3', more.map(toolCard)),
+      h('div.section-title', h('h2', '입상작 모티브 추가 프로그램'), h('span.muted.small', '최근 생태환경교육·AI 에듀테크 입상 연구를 참고해 이 앱 안에서 바로 즐길 수 있게 만들었어요')),
+      h('div.grid.g2', Eco.EXTRA.map(x => h('a.tile.arty.side', { href: x.route }, Eco.artBox(x.route.split('/').pop(), x.emoji, 'sea'), h('h3', x.name), h('p', x.desc), h('small.muted', '📎 ' + x.ref)))),
       h('div.note', '※ 외부 서비스(뤼튼·제미나이·캔바·젭·딜라이트엑스 등)는 각 사이트의 약관·연령 정책·계정 조건을 따라요. 학생 계정이 필요한 도구는 교사 안내 후 사용해요.'));
   });
 

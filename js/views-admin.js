@@ -81,6 +81,6 @@
         h('div.card', h('h3', '🔐 보안 안내'), h('ul.small', h('li', '로컬 모드의 비밀번호는 이 기기 안에서 해시로 저장돼 ‘기기 접근 권한이 있는 사람’은 개발자 도구로 데이터를 볼 수 있어요. 공용 PC에서는 교사 PC 계정 잠금이 필요해요.'), h('li', '학생 로그인은 학급 코드 + 번호 + 이름이에요. 같은 반 친구가 알 수 있으니 필요하면 학급 설정에서 학생 비밀번호(4자리)를 켜세요.'), h('li', '여러 기기·정식 운영이 필요하면 Firebase 같은 서버 인증을 사용하세요.'))));
     }
     draw();
-    return h('div.fade-in', h('div.hero', { style: { background: 'linear-gradient(135deg,#444c6e,#7b5cd6)' } }, h('h1', '🛠️ 관리자 대시보드'), h('p', '교사 계정과 학급, 전체 학생 기록을 관리해요.'), h('div.row', h('a.btn.sun', { href: '#/teacher' }, '👩‍🏫 교사 화면'), h('button.btn.alt', { onclick: Eco.logout }, '🚪 로그아웃'))), tabs, body);
+    return h('div.fade-in', Eco.hero('admin', h('h1', '🛠️ 관리자 대시보드'), h('p', '교사 계정과 학급, 전체 학생 기록을 관리해요.'), h('div.row', h('a.btn.sun', { href: '#/teacher' }, '👩‍🏫 교사 화면'), h('button.btn.alt', { onclick: Eco.logout }, '🚪 로그아웃'))), tabs, body);
   });
 })(window.Eco);

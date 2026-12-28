@@ -27,7 +27,7 @@
     const create = h('button.btn', { onclick: () => { if (!grade.value || !cls.value) { Eco.ui.toast('학년과 반을 입력해 주세요'); return; } const code = A.createClass({ grade: grade.value, cls: cls.value, name: nm.value.trim(), teacherId: isAdmin ? '' : ses.id }); Eco.ui.toast('학급을 만들었어요! 코드: ' + code); Eco.go('#/teacher/class/' + code); } }, '➕ 학급 만들기');
     const pwBox = isAdmin || (Eco.cloud && Eco.cloud.enabled) ? null : h('button.btn.alt.sm', { onclick: pwModal }, '🔑 비밀번호 변경');
     function pwModal() { const o = h('input', { type: 'password', placeholder: '현재 비밀번호' }), n = h('input', { type: 'password', placeholder: '새 비밀번호(4자 이상)' }); const m = Eco.ui.modal(h('div', h('h2', '🔑 비밀번호 변경'), h('div.grid', { style: { gap: '8px' } }, o, n, h('button.btn', { onclick: async () => { if (n.value.length < 4) { Eco.ui.toast('4자 이상이에요'); return; } if (await A.changeTeacherPw(ses.id, o.value, n.value)) { Eco.ui.toast('바꿨어요'); m.close(); } else Eco.ui.toast('현재 비밀번호가 달라요'); } }, '변경')))); }
-    return h('div.fade-in', h('div.hero', { style: { background: 'linear-gradient(135deg,#2c6e8f,#2f8f4e)' } }, h('h1', '👩‍🏫 교사 대시보드'), h('p', (ses.name || '') + ' 선생님, 학생들의 탐험 기록을 확인해 보세요.'), h('div.row', isAdmin ? h('a.btn.sun', { href: '#/admin' }, '🛠️ 관리자 화면') : null, pwBox, h('button.btn.alt', { onclick: Eco.logout }, '🚪 로그아웃'))),
+    return h('div.fade-in', Eco.hero('teacher', h('h1', '👩‍🏫 교사 대시보드'), h('p', (ses.name || '') + ' 선생님, 학생들의 탐험 기록을 확인해 보세요.'), h('div.row', isAdmin ? h('a.btn.sun', { href: '#/admin' }, '🛠️ 관리자 화면') : null, pwBox, h('button.btn.alt', { onclick: Eco.logout }, '🚪 로그아웃'))),
       h('div.section-title', h('h2', '내 학급 (' + classes.length + ')')), classes.length ? g : h('div.note', '아직 학급이 없어요. 아래에서 학급을 만들면 학생용 ‘학급 코드’가 만들어져요.'),
       h('div.card', { style: { marginTop: '16px' } }, h('h3', '➕ 새 학급 만들기'), h('div.row', grade, cls, nm, create)),
       (Eco.cloud && Eco.cloud.enabled) ? h('div.note.blue', '☁️ Firebase 연동 켜짐 (' + Eco.cloud.status + '). 학급 화면에서 ‘클라우드에서 기록 가져오기’로 학생 기기의 기록을 모아요.') : h('div.note', '💾 로컬 모드: 학생이 이 기기에서 로그인한 기록만 보여요. 여러 기기의 기록을 모으려면 README의 ‘Firebase 연동’을 확인하세요.'));
@@ -148,7 +148,7 @@
     const bars = h('div', { style: { display: 'flex', alignItems: 'flex-end', gap: '4px', height: '90px' } }, days.map(([k, v]) => h('div', { title: k + ' · ' + Math.round(v) + '분', style: { flex: 1, textAlign: 'center', fontSize: '.6rem' } }, h('div', { style: { height: Math.max(2, v / mx * 70) + 'px', background: 'var(--g2)', borderRadius: '4px 4px 0 0' } }), k.slice(8))));
     const cmts = A.comments(code, no);
     return h('div.fade-in', head,
-      h('div.hero', { style: { background: 'linear-gradient(135deg,#2c6e8f,#2f8f4e)' } }, h('div.row', h('div', { style: { fontSize: '3.6rem' } }, st.avatar), h('div', h('h1', no + '번 ' + s.name), h('p', c.name + ' · ' + L.icon + ' Lv.' + L.level + ' ' + L.name + ' · ' + st.xp + ' XP'))),
+      Eco.hero('teacher', h('div.row', h('div', { style: { fontSize: '3.6rem' } }, st.avatar), h('div', h('h1', no + '번 ' + s.name), h('p', c.name + ' · ' + L.icon + ' Lv.' + L.level + ' ' + L.name + ' · ' + st.xp + ' XP'))),
         h('div.stats', [['🔖', m.quests + '/' + TOTAL(), '퀘스트'], ['🤖', m.aiplay + '/' + Eco.AIPLAY.length, 'AIplay'], ['🎮', m.games, '게임'], ['🏅', m.badges, '배지'], ['⏱', m.minutes + '분', '학습 시간'], ['🔥', m.streak + ' (최고 ' + m.best + ')', '연속 출석']].map(t => h('div.stat', h('b', t[1]), h('small', t[2]))))),
       h('div.grid.g2', { style: { marginTop: '14px', alignItems: 'start' } },
         h('div.grid',

@@ -33,10 +33,10 @@
     const map = h('div', Eco.frame('page002', Math.min(420, innerWidth - 40)), h('p.small.muted', { style: { textAlign: 'center' } }, '▲ 원본 ‘숲속 탐험대 Mission Map’ — 지도의 그림을 눌러 보세요!'));
     const area = k => {
       const a = Eco.AREAS[k], p = Eco.progress(k);
-      return h('a.tile.main', { href: '#/aidt/area/' + k }, h('div.row.spread', h('div.ic', a.icon), h('span.chip.' + a.color, a.ch)), h('h3', a.name + ' (' + p.total + ')'), h('p', a.desc), h('div.progress', h('span', { style: { width: p.pct + '%' } })), h('small.muted', p.done + ' / ' + p.total + ' 완료'));
+      return h('a.tile.main.arty.side', { href: '#/aidt/area/' + k }, h('span.chip.tag.' + a.color, a.ch), Eco.artBox(k, a.icon, k), h('h3', a.name + ' (' + p.total + ')'), h('p', a.desc), h('div.progress', h('span', { style: { width: p.pct + '%' } })), h('small.muted', p.done + ' / ' + p.total + ' 완료'));
     };
     const seasonRow = h('div.seasonbar', Eco.SEASONS.map(s => h('a.chip.sun', { href: '#/aidt/season/' + s.k, style: { fontSize: '.95rem', padding: '5px 14px', textDecoration: 'none' } }, s.ic + ' ' + s.k)));
-    return h('div.fade-in', h('h1', '🌲 Eco AI 디지털교과서'), h('p.muted', '주자료 · 나모오서로 만든 원본 디지털교과서의 영상·그림·활동지를 그대로 담았어요. 프로그램을 골라 체험하고 도장을 모아 보세요!'),
+    return h('div.fade-in', h('h1.with-art', Eco.art('aidt', '🌲', 'title'), 'Eco AI 디지털교과서'), h('p.muted', '주자료 · 나모오서로 만든 원본 디지털교과서의 영상·그림·활동지를 그대로 담았어요. 프로그램을 골라 체험하고 도장을 모아 보세요!'),
       h('div.mapwrap', map, h('div',
         h('div.card', h('div.row.spread', h('b', '전체 진행률'), h('span.chip.sun', pr.done + ' / ' + pr.total)), h('div.progress', h('span', { style: { width: pr.pct + '%' } })), h('div.small.muted', { style: { marginTop: '6px' } }, '프로그램을 마칠 때마다 XP와 도장을 받아요.')),
         h('div.grid', { style: { marginTop: '12px' } }, area('forest'), area('wood'), area('nature')),
@@ -53,7 +53,7 @@
     const tabs = h('div.pill-tabs');
     const drawTabs = () => { tabs.innerHTML = ''; ['전체', ...Eco.SEASONS.map(s => s.k)].forEach(s => tabs.append(h('button' + (s === season ? '.on' : ''), { onclick: () => { season = s; drawTabs(); fill(); } }, s === '전체' ? '전체' : (Eco.SEASONS.find(x => x.k === s).ic + ' ' + s)))); };
     drawTabs(); fill();
-    return h('div.fade-in', h('a.back', { href: '#/aidt' }, '← 미션맵'), h('div.row.spread', h('h1', a.icon + ' ' + a.ch + ' · ' + a.name), h('a.btn.alt.sm', { href: '#/read/' + a.hub }, '📖 원본 ' + a.ch + ' 목차 보기')),
+    return h('div.fade-in', h('a.back', { href: '#/aidt' }, '← 미션맵'), h('div.row.spread', h('h1.with-art', Eco.art(key, a.icon, 'title'), a.ch + ' · ' + a.name), h('a.btn.alt.sm', { href: '#/read/' + a.hub }, '📖 원본 ' + a.ch + ' 목차 보기')),
       h('p.muted', a.desc), h('div.row', h('div.progress', { style: { flex: 1, minWidth: '160px' } }, h('span', { style: { width: pr.pct + '%' } })), h('b', pr.done + '/' + pr.total)),
       key === 'wood' ? h('div.note', '🛡️ 목공 활동은 반드시 선생님과 함께, 보안경·장갑을 착용하고 해요. (놀-1~4는 기술 익히기, 놀-5~13은 만들기)') : null, tabs, out);
   });

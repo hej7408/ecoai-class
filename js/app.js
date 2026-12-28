@@ -12,20 +12,23 @@
     return L;
   };
 
+  const NAV_ART = { '#/home': 'logo', '#/aidt': 'aidt', '#/map': 'map', '#/aiplay': 'aiplay', '#/arcade': 'arcade', '#/meta': 'meta', '#/passport': 'passport' };
+  const navArt = n => Eco.art(NAV_ART[n[0]], n[1], 'mini');
+
   function drawNav(path) {
     const act = n => n[3].some(p => path === p || path.startsWith(p + '/'));
     const nav = $('#nav'), tab = $('#tabbar'); nav.innerHTML = ''; tab.innerHTML = '';
     const items = navItems();
-    items.forEach(n => nav.append(h('a' + (act(n) ? '.on' : ''), { href: n[0] }, n[1] + ' ' + n[2])));
+    items.forEach(n => nav.append(h('a' + (act(n) ? '.on' : ''), { href: n[0] }, navArt(n), n[2])));
     const small = role() === 'teacher' || role() === 'admin' ? items.filter(n => ['#/admin', '#/teacher', '#/home', '#/aidt', '#/arcade', '#/passport'].includes(n[0])) : items.filter(n => SHORT[n[0]]);
-    small.slice(0, 6).forEach(n => tab.append(h('a' + (act(n) ? '.on' : ''), { href: n[0] }, h('span', n[1]), SHORT[n[0]])));
+    small.slice(0, 6).forEach(n => tab.append(h('a' + (act(n) ? '.on' : ''), { href: n[0] }, h('span', navArt(n)), SHORT[n[0]])));
     tab.classList.toggle('hidden', !items.length);
   }
 
   Eco.render = function () {
     Eco.cleanups.splice(0).forEach(f => { try { f(); } catch (e) { } });
     const path = (location.hash.slice(1) || '/home').split('?')[0];
-    const view = $('#view'); view.innerHTML = '';
+    const view = $('#view'); view.innerHTML = ''; document.body.dataset.page = path.split('/')[1] || 'home';
     if (!role() && path !== '/login') { location.hash = '#/login'; return; }
     if (role() && (path === '/home' || path === '/') && (role() === 'teacher' || role() === 'admin') && !sessionStorage.getItem('ecoai.landed')) { try { sessionStorage.setItem('ecoai.landed', '1'); } catch (e) { } location.hash = role() === 'admin' ? '#/admin' : '#/teacher'; return; }
     const r = Eco.routes.find(x => x.re.test(path));

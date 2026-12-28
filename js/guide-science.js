@@ -95,7 +95,7 @@
       STEPS.map(step),
       h('h3', { style: { marginTop: '16px' } }, '🌲 연계하면 좋은 Eco AI 프로그램'),
       h('div.grid', { style: { gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' } }, ['n10', 'f2'].map(Eco.prog).filter(Boolean).map(p => Eco.questCard(p)),
-        h('a.tile', { href: '#/game/forestworld' }, h('div.ic', '🌲'), h('h3', '숲속탐험대 월드'), h('p', '쓰레기 분리배출·나무 심기·동물 도감 미션으로 실천을 연습해요.')),
+        h('a.tile.arty', { href: '#/game/forestworld' }, Eco.artBox('forestworld', '🌲', 'forest'), h('h3', '숲속탐험대 월드'), h('p', '쓰레기 분리배출·나무 심기·동물 도감 미션으로 실천을 연습해요.')),
         h('a.tile', { href: '#/aiplay/teachable' }, h('div.ic', '📷'), h('h3', '티처블머신'), h('p', '학교 식물 사진을 분류하는 AI를 만들어 확장 탐구를 해요.'))),
       h('h3', { style: { marginTop: '16px' } }, '❓ 자주 막히는 점'),
       FAQ.map(f => h('details', { style: { margin: '6px 0' } }, h('summary', { style: { cursor: 'pointer', fontWeight: 700 } }, f[0]), h('p.small', { style: { margin: '6px 0 6px 18px' } }, f[1]))),

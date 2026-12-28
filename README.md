@@ -92,3 +92,7 @@ guide/              가이드북에서 추출한 로고·수업 사진
 
 ## 메타버스 3D 게임 (games-8.js)
 - 숲속탐험대 월드(오픈월드 NPC 미션: 분리배출·나무 심기·연못 청소·동물 도감, 진행할수록 숲이 푸르러짐).
+
+## 디자인(3D 일러스트)
+- `assets/3d/`의 배너·배경·아이콘은 Blender로 직접 만든 그림이에요. 테마는 `css/theme.css`에서 바꿔요.
+- 원본 장면 코드는 웹앱 폴더 옆의 `eco-ai-blender/`에 있어요. `bash run.sh <eco-ai-blender/out 절대경로>`로 렌더링하고 `python export.py`로 웹용 그림(webp)으로 바꿔요.

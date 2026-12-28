@@ -24,7 +24,7 @@
       h('div.row', { style: { marginTop: '16px' } }, h('button.btn', { onclick: () => { if (!isStu) S.name = nameIn.value.trim(); S.avatar = avatar; Eco.store.save(); Eco.ui.refreshHud(); m.close(); Eco.ui.toast('환영해요, ' + (S.name || '탐험가') + '!'); Eco.render(); } }, '✔ 저장하기'))));
   };
 
-  const tile = (href, ic, title, desc, extra) => h('a.tile' + (extra && extra.main ? '.main' : ''), { href }, extra && extra.tag ? h('span.chip.tag' + (extra.tagc || ''), extra.tag) : null, h('div.ic', ic), h('h3', title), h('p', desc), extra && extra.prog ? h('div', h('div.progress', h('span', { style: { width: extra.prog.pct + '%' } })), h('small.muted', extra.prog.done + ' / ' + extra.prog.total + ' 완료')) : null);
+  const tile = (href, ic, title, desc, extra) => h('a.tile.arty' + (extra && extra.main ? '.main' : ''), { href }, extra && extra.tag ? h('span.chip.tag' + (extra.tagc || ''), extra.tag) : null, Eco.artBox(extra && extra.art, ic, extra && extra.tone), h('h3', title), h('p', desc), extra && extra.prog ? h('div', h('div.progress', h('span', { style: { width: extra.prog.pct + '%' } })), h('small.muted', extra.prog.done + ' / ' + extra.prog.total + ' 완료')) : null);
 
   Eco.route('/home', function () {
     const S = Eco.store.get(), L = Eco.store.levelInfo(), pr = Eco.progress();
@@ -40,7 +40,7 @@
     const ses = Eco.session; const unread = ses && ses.role === 'student' ? Eco.auth.comments(ses.code, ses.no).filter(c => !c.read) : [];
     const msgCard = unread.length ? h('div.card', { style: { marginBottom: '14px', borderColor: '#e9c14b', background: '#fffbe8' } }, h('h3', '💌 선생님이 보낸 메시지'), unread.slice(0, 5).map(c => h('div.note', h('b', (c.sticker || '🌟') + ' ' + (c.from || '선생님') + ': '), c.text, c.xp ? h('span.chip.sun', { style: { marginLeft: '6px' } }, '+' + c.xp + 'XP') : null)), h('button.btn.sm', { onclick: () => { Eco.auth.markRead(ses.code, ses.no); Eco.render(); } }, '👍 확인했어요')) : null;
     const el = h('div.fade-in', msgCard,
-      h('div.hero',
+      Eco.hero('home',
         h('h1', (S.name ? S.avatar + ' ' + S.name + ' 대원, ' : '') + '숲속탐험대에 온 걸 환영해요!'),
         h('p', '자연과 함께 놀며 배우는 생태환경교육 AIDT ', h('b', 'Eco AI(에코아이)'), ' — 숲·놀·자 체험으로 생태감수성을 키우고, AIplay와 메타버스로 더 깊이 탐험해요.'),
         h('div.row', h('a.btn.sun', { href: '#/aidt' }, '🗺️ 탐험 시작하기'), S.name ? null : h('button.btn.alt', { onclick: Eco.openProfile }, '🧭 대원 등록하기')),
@@ -48,36 +48,36 @@
           h('div.stat', h('b', L.icon + ' Lv.' + L.level), h('small', L.name)), h('div.stat', h('b', pr.done + '/' + pr.total), h('small', '체험 퀘스트')),
           h('div.stat', h('b', Object.keys(S.badges).length), h('small', '배지')), h('div.stat', h('b', '🔥' + S.streak.count), h('small', '연속 출석')), h('div.stat', h('b', S.xp), h('small', '경험치 XP')))),
 
-      h('div.section-title', h('h2', '🧭 Eco AI 3step 탐험 코스')),
+      h('div.section-title', h('h2', 'Eco AI 3step 탐험 코스')),
       h('div.grid.g4',
-        h('div.card', h('span.chip', '1단계 · 기본'), h('h3', '교과 수업'), h('p.small.muted', '실과·교과서 차시대로 생태환경교육 요소를 학습해요.')),
-        h('a.tile.main', { href: '#/aidt' }, h('span.chip.forest', '2단계 · 발전 (주자료)'), h('h3', '🌲 Eco AI 디지털교과서'), h('p', '숲·놀·자 체험 프로그램 ' + Eco.PROGRAMS.length + '종. 원본 영상과 활동지 그대로!')),
-        h('a.tile', { href: '#/aiplay' }, h('span.chip.ai', '3단계 · 심화 (부가)'), h('h3', '🤖 AIplay 가이드북'), h('p', 'AI·에듀테크 ' + Eco.AIPLAY.length + '종으로 탐구·제작·실천해요.')),
-        h('a.tile', { href: Eco.CAFE, target: '_blank', rel: 'noopener' }, h('span.chip.sun', '공유 · 학습카페'), h('h3', '☕ Eco AI 학습카페'), h('p', '작품·소감·질문을 올려 함께 나눠요. (네이버 카페)'))),
+        h('div.card.stepcard', Eco.artBox('nature', '🌱', 'nature'), h('span.chip', '1단계 · 기본'), h('h3', '교과 수업'), h('p.small.muted', '실과·교과서 차시대로 생태환경교육 요소를 학습해요.')),
+        h('a.tile.main.stepcard', { href: '#/aidt' }, Eco.artBox('aidt', '🌲', 'forest'), h('span.chip.forest', '2단계 · 발전 (주자료)'), h('h3', 'Eco AI 디지털교과서'), h('p', '숲·놀·자 체험 프로그램 ' + Eco.PROGRAMS.length + '종. 원본 영상과 활동지 그대로!')),
+        h('a.tile.stepcard', { href: '#/aiplay' }, Eco.artBox('aiplay', '🤖', 'ai'), h('span.chip.ai', '3단계 · 심화 (부가)'), h('h3', 'AIplay 가이드북'), h('p', 'AI·에듀테크 ' + Eco.AIPLAY.length + '종으로 탐구·제작·실천해요.')),
+        h('a.tile.stepcard', { href: Eco.CAFE, target: '_blank', rel: 'noopener' }, Eco.artBox('cafe', '☕', 'wood'), h('span.chip.sun', '공유 · 학습카페'), h('h3', 'Eco AI 학습카페'), h('p', '작품·소감·질문을 올려 함께 나눠요. (네이버 카페)'))),
 
-      h('div.section-title', h('h2', '🎯 오늘의 도전'), h('span.chip.sun', '일일 보너스')),
+      h('div.section-title', h('h2', '오늘의 도전'), h('span.chip.sun', '일일 보너스')),
       h('div.grid.g2',
         h('div.card', h('div.row', h('span', { style: { fontSize: '2.4rem' } }, todayQ.emoji), h('div', h('b', '오늘의 탐험: ' + todayQ.name), h('div.small.muted', Eco.AREAS[todayQ.area].ch + ' · ' + todayQ.code + ' · ' + todayQ.season.join('/')))), h('p', todayQ.goal), h('a.btn', { href: '#/quest/' + todayQ.id }, Eco.store.questDone(todayQ.id) ? '✅ 다시 보기' : '지금 도전! +' + todayQ.xp + 'XP')),
         dailyQuiz(dq)),
 
-      h('div.section-title', h('h2', '📅 다가오는 계기교육일'), h('a.btn.alt.sm', { href: '#/days' }, '달력 전체 보기 ▶')),
+      h('div.section-title', h('h2', '다가오는 계기교육일'), h('a.btn.alt.sm', { href: '#/days' }, '달력 전체 보기 ▶')),
       h('div.grid.g3', Eco.upcomingDays(3).map(Eco.dayCard)),
 
       h('div.section-title', h('h2', sIc.ic + ' 지금은 ' + season + ' · 추천 프로그램'), h('span.muted.small', sIc.msg)),
       rec.length ? h('div.grid.g2', rec.map(p => questCard(p))) : h('div.note', '이번 계절 추천 프로그램을 모두 마쳤어요! 다른 계절 체험도 열어 보세요. 🎉'),
 
-      h('div.section-title', h('h2', '🌳 3가지 숲놀자 영역')),
-      h('div.grid.g3', ['forest', 'wood', 'nature'].map(k => { const a = Eco.AREAS[k]; return tile('#/aidt/area/' + k, a.icon, a.ch + ' · ' + a.name, a.desc, { prog: Eco.progress(k), main: true }); })),
+      h('div.section-title', h('h2', '3가지 숲놀자 영역')),
+      h('div.grid.g3', ['forest', 'wood', 'nature'].map(k => { const a = Eco.AREAS[k]; return tile('#/aidt/area/' + k, a.icon, a.ch + ' · ' + a.name, a.desc, { prog: Eco.progress(k), main: true, art: k, tone: k }); })),
 
-      h('div.section-title', h('h2', '➕ 부가 프로그램'), h('span.chip.ai', 'AI · 에듀테크 · 메타버스 · 게임')),
+      h('div.section-title', h('h2', '부가 프로그램'), h('span.chip.ai', 'AI · 에듀테크 · 메타버스 · 게임')),
       h('div.grid.g3',
-        tile('#/aiplay', '🤖', 'AIplay 가이드북 (' + Eco.AIPLAY.length + '종)', '뤼튼·제미나이·캔바·젭퀴즈·딜라이트엑스·엔트리 등 활용 프로젝트와 웹 체험 도구', { tag: '가이드북', tagc: '.ai', prog: { done: doneAI, total: Eco.AIPLAY.length, pct: Math.round(doneAI / Eco.AIPLAY.length * 100) } }),
-        tile('#/arcade', '🎮', '에코 놀이터', '분리배출·바다 구하기·생태계 균형·AI 트레이너·프롬프트 연구소 등 웹 게임 모음', { tag: 'GAME', tagc: '.sun' }),
-        tile('#/meta', '🧊', '에코 메타버스', '3D 에코크래프트 + 마인크래프트 에듀케이션·로블록스·젭·딜라이트엑스 체험 가이드', { tag: 'META', tagc: '.meta' }),
-        tile('#/game/onechance', '🐢', 'ONE CHANCE 스토리', '해양·생물·토양·기후 4가지 환경 스토리 챌린지 (입상 연구 모티브)', { tag: '입상작 모티브', tagc: '.sun' }),
-        tile('#/game/carbon', '📅', '탄소중립 e캘린더', '매일 실천을 체크하고 나무를 키워요 (입상 연구 모티브)', { tag: '입상작 모티브', tagc: '.sun' }),
-        tile('#/map', '🗺️', '경기도 숲체험 지도', '수목원·자연휴양림·유아숲체험원·생태공원 ' + (Eco.FOREST_MAP ? Eco.FOREST_MAP.length : 60) + '곳을 지도에서 찾고 다녀온 곳에 도장!', { tag: '지도', tagc: '.sun' }),
-        tile('#/passport', '🏅', '내 탐험 여권', '도장·배지·기록을 모아 보고 학급용 기록을 저장해요', {})),
+        tile('#/aiplay', '🤖', 'AIplay 가이드북 (' + Eco.AIPLAY.length + '종)', '뤼튼·제미나이·캔바·젭퀴즈·딜라이트엑스·엔트리 등 활용 프로젝트와 웹 체험 도구', { art: 'aiplay', tone: 'ai', tag: '가이드북', tagc: '.ai', prog: { done: doneAI, total: Eco.AIPLAY.length, pct: Math.round(doneAI / Eco.AIPLAY.length * 100) } }),
+        tile('#/arcade', '🎮', '에코 놀이터', '분리배출·바다 구하기·생태계 균형·AI 트레이너·프롬프트 연구소 등 웹 게임 모음', { art: 'arcade', tone: 'wood', tag: 'GAME', tagc: '.sun' }),
+        tile('#/meta', '🧊', '에코 메타버스', '3D 에코크래프트 + 마인크래프트 에듀케이션·로블록스·젭·딜라이트엑스 체험 가이드', { art: 'meta', tone: 'meta', tag: 'META', tagc: '.meta' }),
+        tile('#/game/onechance', '🐢', 'ONE CHANCE 스토리', '해양·생물·토양·기후 4가지 환경 스토리 챌린지 (입상 연구 모티브)', { art: 'onechance', tone: 'sea', tag: '입상작 모티브', tagc: '.sun' }),
+        tile('#/game/carbon', '📅', '탄소중립 e캘린더', '매일 실천을 체크하고 나무를 키워요 (입상 연구 모티브)', { art: 'carbon', tone: 'forest', tag: '입상작 모티브', tagc: '.sun' }),
+        tile('#/map', '🗺️', '경기도 숲체험 지도', '수목원·자연휴양림·유아숲체험원·생태공원 ' + (Eco.FOREST_MAP ? Eco.FOREST_MAP.length : 60) + '곳을 지도에서 찾고 다녀온 곳에 도장!', { art: 'map', tone: 'nature', tag: '지도', tagc: '.sun' }),
+        tile('#/passport', '🏅', '내 탐험 여권', '도장·배지·기록을 모아 보고 학급용 기록을 저장해요', { art: 'passport', tone: 'forest' })),
 
       h('div.card', { style: { marginTop: '22px' } }, h('div.row.spread', h('div', h('b', '📘 이 자료에 대해'), h('div.small.muted', '2024 제71회 경기도교육자료전 실과 분야 3등급 입상작 · 박경환·황의준(연천 군남초)')), h('a.btn.alt', { href: '#/about' }, '설명서 요약 보기')))
     );

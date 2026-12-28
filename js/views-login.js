@@ -17,7 +17,7 @@
 
   Eco.route('/login', function () {
     let tab = (Eco.session && Eco.session.role === 'teacher') ? 'teacher' : 'student';
-    const box = h('div.card', { style: { maxWidth: '560px', margin: '0 auto' } });
+    const box = h('div.card.login-card', { style: { maxWidth: '560px', margin: '0 auto' } });
     const tabs = h('div.pill-tabs');
     const msg = h('div.note', { style: { display: 'none' } });
     const say = (t, kind) => { msg.style.display = 'block'; msg.className = 'note' + (kind ? '.' + kind : ''); msg.className = 'note' + (kind === 'ok' ? '' : ' blue'); msg.textContent = t; };
@@ -97,7 +97,7 @@
     const FORMS = { student: studentForm, teacher: teacherForm, admin: adminForm, guest: guestForm };
     const draw = () => {
       tabs.innerHTML = ''; [['student', '🧒 학생'], ['teacher', '👩‍🏫 교사'], ['admin', '🛠️ 관리자'], ['guest', '🌱 게스트']].forEach(([k, t]) => tabs.append(h('button' + (k === tab ? '.on' : ''), { onclick: () => { tab = k; msg.style.display = 'none'; draw(); } }, t)));
-      box.innerHTML = ''; box.append(h('div', { style: { textAlign: 'center' } }, h('div', { style: { fontSize: '3rem' } }, '🌳'), h('h1', 'Eco AI 숲속탐험대'), h('div.login-sub', '🌿 자연과 함께 놀며 배우는 생태환경교육 AIDT'), h('p.small.muted', { style: { maxWidth: '420px', margin: '0 auto 8px' } }, 'Eco AI(에코아이)는 숲·놀이·자연 체험 디지털교과서에 AIplay·에듀테크·메타버스 게임을 더한 초등 생태환경교육 웹앱이에요. (제71회 경기도교육자료전 입상작)'), h('p.muted', '로그인하고 나만의 탐험 기록을 쌓아요')), tabs, msg, FORMS[tab]());
+      box.innerHTML = ''; box.append(h('div', { style: { textAlign: 'center' } }, Eco.art('logo', '🌳', 'login-logo'), h('h1', 'Eco AI 숲속탐험대'), h('div.login-sub', '🌿 자연과 함께 놀며 배우는 생태환경교육 AIDT'), h('p.small.muted', { style: { maxWidth: '420px', margin: '0 auto 8px' } }, 'Eco AI(에코아이)는 숲·놀이·자연 체험 디지털교과서에 AIplay·에듀테크·메타버스 게임을 더한 초등 생태환경교육 웹앱이에요. (제71회 경기도교육자료전 입상작)'), h('p.muted', '로그인하고 나만의 탐험 기록을 쌓아요')), tabs, msg, FORMS[tab]());
     };
     draw();
     return h('div.fade-in', { style: { padding: '10px 0' } }, box, h('p.small.muted', { style: { textAlign: 'center', marginTop: '12px' } }, Eco.cloud && Eco.cloud.enabled ? '☁️ 여러 기기에서 기록이 모아져요.' : '💾 기록은 이 기기의 브라우저에 저장돼요. (여러 기기 연동은 README의 Firebase 연동 참고)'));

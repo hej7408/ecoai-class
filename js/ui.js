@@ -23,6 +23,12 @@ window.Eco = window.Eco || {};
     kids.flat(9).forEach(c => { if (c == null || c === false) return; el.append(c instanceof Node ? c : document.createTextNode(c)); });
     return el;
   }
+  /* Blender로 렌더링한 3D 아이콘·배너 (원본 장면: eco-ai-blender 폴더). 그림이 없으면 이모지로 대신 */
+  const ART = new Set('logo forest wood nature ecotown trashdefense ecofarm boat trash ocean foodweb hide carbon aquafarm arena onechance prompt aitrainer aiplay vibe chatbot ecocraft forestworld map passport arcade meta aidt cafe'.split(' '));
+  Eco.art = (id, emoji, cls) => ART.has(id) ? h('img.art' + (cls ? '.' + cls : ''), { src: 'assets/3d/' + id + '.webp', alt: '', width: 360, height: 360, loading: cls === 'mini' ? null : 'lazy', decoding: 'async', onerror: e => e.target.replaceWith(h('span.emo', emoji || '🌿')) }) : h('span.emo', emoji || '🌿');
+  Eco.artBox = (id, emoji, tone) => h('div.artbox' + (tone ? '.' + tone : ''), Eco.art(id, emoji));
+  Eco.hero = (scene, ...kids) => h('div.hero.scene.sc-' + scene, h('div.hero-in', kids));
+
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [...(r || document).querySelectorAll(s)]; }
 

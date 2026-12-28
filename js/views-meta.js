@@ -26,15 +26,15 @@
   Eco.route('/meta', function () {
     const S = Eco.store.get();
     return h('div.fade-in',
-      h('div.hero', { style: { background: 'linear-gradient(135deg,#5438a8,#4aa8e8)' } }, h('h1', '🧊 에코 메타버스'), h('p', '로블록스·마인크래프트 같은 가상 세계에서 직접 해 보며 배우는 생태환경교육! 이 앱 안에서 바로 즐기는 3D 게임과, 학교 수업에서 활용할 수 있는 체험 가이드를 모았어요.')),
-      h('div.section-title', h('h2', '🎮 바로 플레이')),
-      h('div.grid.g2', h('a.tile.main', { href: '#/meta/ecocraft', style: { borderColor: 'var(--meta)' } }, h('span.chip.meta.tag', '3D · 직접 제작'), h('div.ic', '🧊'), h('h3', '에코크래프트'), h('p', '네모난 3D 세상에서 쓰레기를 줍고, 풀과 나무를 키우고, 연못을 정화하고, 동물 친구를 불러 숲을 되살려요. 마인크래프트·로블록스처럼 탐험하고 만드는 생태 복원 게임!'), h('small.muted', S.meta.ecDone ? '✅ 숲 복원 완료!' : '미션 7개를 달성해 보세요')),
-        h('a.tile.main', { href: '#/game/forestworld', style: { borderColor: 'var(--meta)' } }, h('span.chip.meta.tag', '3D · 오픈월드 어드벤처'), h('div.ic', '🌲'), h('h3', '숲속탐험대 월드'), h('p', '열린 숲을 자유롭게 돌아다니며 NPC 미션(분리배출·나무 심기·연못 청소·동물 도감)을 해결해 숲을 되살려요!')),
-        h('a.tile', { href: '#/game/vibe' }, h('span.chip.meta.tag', '바이브코딩'), h('div.ic', '🪄'), h('h3', '바이브 숲 스튜디오'), h('p', '말로 설명하면 숲 장면이 그려져요. AI 시대의 ‘말로 코딩하기’를 체험!'))),
-      h('div.section-title', h('h2', '🌐 메타버스 플랫폼 체험 가이드'), h('span.muted.small', '직접 해 보는 외부 서비스 — 학교 정책과 계정 조건을 먼저 확인해요')),
+      Eco.hero('meta', h('h1', '에코 메타버스'), h('p', '로블록스·마인크래프트 같은 가상 세계에서 직접 해 보며 배우는 생태환경교육! 이 앱 안에서 바로 즐기는 3D 게임과, 학교 수업에서 활용할 수 있는 체험 가이드를 모았어요.')),
+      h('div.section-title', h('h2', '바로 플레이')),
+      h('div.grid.g3', h('a.tile.arty.big', { href: '#/meta/ecocraft' }, h('span.chip.meta.tag', '3D · 직접 제작'), Eco.artBox('ecocraft', '🧊', 'meta'), h('h3', '에코크래프트'), h('p', '네모난 3D 세상에서 쓰레기를 줍고, 풀과 나무를 키우고, 연못을 정화하고, 동물 친구를 불러 숲을 되살려요. 마인크래프트·로블록스처럼 탐험하고 만드는 생태 복원 게임!'), h('small.muted', S.meta.ecDone ? '✅ 숲 복원 완료!' : '미션 7개를 달성해 보세요')),
+        h('a.tile.arty.big', { href: '#/game/forestworld' }, h('span.chip.meta.tag', '3D · 오픈월드 어드벤처'), Eco.artBox('forestworld', '🌲', 'forest'), h('h3', '숲속탐험대 월드'), h('p', '열린 숲을 자유롭게 돌아다니며 NPC 미션(분리배출·나무 심기·연못 청소·동물 도감)을 해결해 숲을 되살려요!')),
+        h('a.tile.arty.big', { href: '#/game/vibe' }, h('span.chip.meta.tag', '바이브코딩'), Eco.artBox('vibe', '🪄', 'ai'), h('h3', '바이브 숲 스튜디오'), h('p', '말로 설명하면 숲 장면이 그려져요. AI 시대의 ‘말로 코딩하기’를 체험!'))),
+      h('div.section-title', h('h2', '메타버스 플랫폼 체험 가이드'), h('span.muted.small', '직접 해 보는 외부 서비스 — 학교 정책과 계정 조건을 먼저 확인해요')),
       h('div.grid.g2', PLATFORMS.map(p => h('div.card', h('div.row.spread', h('h3', p.ic + ' ' + p.name), h('span.chip.meta', '체험 가이드')), h('p', p.desc), h('ul', p.facts.map(f => h('li', f))), p.tips.map(t => h('div.note.purple', '💡 ' + t)), h('div.link-list', p.links.map(l => ext(l[0], l[1])), p.inapp ? h('a', { href: p.inapp }, '➡ 이 앱의 연계 활동 열기') : null)))),
       h('div.note', 'ℹ️ 위 외부 콘텐츠 정보는 공개된 자료(검색 시점 기준)를 요약한 것이며, 서비스 내용·링크·요금은 바뀔 수 있어요. 수업 전에 직접 확인해 주세요.'),
-      h('div.section-title', h('h2', '🧭 메타버스 수업 미션 3종'), h('span.chip.sun', '완료 시 +30XP')),
+      h('div.section-title', h('h2', '메타버스 수업 미션 3종'), h('span.chip.sun', '완료 시 +30XP')),
       h('div.grid.g3', MISSIONS.map(m => missionCard(m))),
       h('div.card', { style: { marginTop: '16px' } }, h('h3', '🛡️ 메타버스·게임 활용 약속'), h('ul', h('li', '플레이 시간을 정하고, 체험 뒤에는 현실 실천(e캘린더·학습카페)으로 연결해요.'), h('li', '이름·학교·사진 같은 개인정보는 게임 속에 쓰지 않아요.'), h('li', '연령 정책과 채팅 기능을 교사가 먼저 확인하고, 필요하면 채팅을 끄고 해요.'), h('li', '가상 세계의 쓰레기 줍기가 끝이 아니에요. 진짜 숲과 바다를 지키는 일이 목표예요!'))));
   });
@@ -50,6 +50,6 @@
   }
 
   Eco.route('/meta/ecocraft', function () {
-    return h('div.fade-in', h('a.back', { href: '#/meta' }, '← 에코 메타버스'), h('h1', '🧊 에코크래프트'), h('p.muted', '시든 땅을 다시 숲으로! 쓰레기 줍기 → 풀 키우기 → 나무 심기 → 꽃·새집 → 동물 친구까지 생태계가 살아나요.'), Eco.ecocraft());
+    return h('div.fade-in', h('a.back', { href: '#/meta' }, '← 에코 메타버스'), h('h1.with-art', Eco.art('ecocraft', '🧊', 'title'), '에코크래프트'), h('p.muted', '시든 땅을 다시 숲으로! 쓰레기 줍기 → 풀 키우기 → 나무 심기 → 꽃·새집 → 동물 친구까지 생태계가 살아나요.'), Eco.ecocraft());
   });
 })(window.Eco);
