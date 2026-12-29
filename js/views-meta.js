@@ -28,8 +28,8 @@
     return h('div.fade-in',
       Eco.hero('meta', h('h1', '에코 메타버스'), h('p', '로블록스·마인크래프트 같은 가상 세계에서 직접 해 보며 배우는 생태환경교육! 이 앱 안에서 바로 즐기는 3D 게임과, 학교 수업에서 활용할 수 있는 체험 가이드를 모았어요.')),
       h('div.section-title', h('h2', '바로 플레이')),
-      h('div.grid.g3', h('a.tile.arty.big', { href: '#/meta/ecocraft' }, h('span.chip.meta.tag', '3D · 직접 제작'), Eco.artBox('ecocraft', '🧊', 'meta'), h('h3', '에코크래프트'), h('p', '네모난 3D 세상에서 쓰레기를 줍고, 풀과 나무를 키우고, 연못을 정화하고, 동물 친구를 불러 숲을 되살려요. 마인크래프트·로블록스처럼 탐험하고 만드는 생태 복원 게임!'), h('small.muted', S.meta.ecDone ? '✅ 숲 복원 완료!' : '미션 7개를 달성해 보세요')),
-        h('a.tile.arty.big', { href: '#/game/forestworld' }, h('span.chip.meta.tag', '3D · 오픈월드 어드벤처'), Eco.artBox('forestworld', '🌲', 'forest'), h('h3', '숲속탐험대 월드'), h('p', '열린 숲을 자유롭게 돌아다니며 NPC 미션(분리배출·나무 심기·연못 청소·동물 도감)을 해결해 숲을 되살려요!')),
+      h('div.grid.g3', h('a.tile.arty.big', { href: '#/meta/ecocraft' }, h('span.chip.meta.tag', '3D · 직접 제작'), Eco.artBox('ecocraft', '🧊', 'meta'), h('h3', '에코크래프트'), h('p', '1인칭으로 섬을 누비며 블록을 캐고, 도구를 만들고, 나무를 심어 시든 섬을 되살리는 생존·건축 게임! 모험과 크리에이티브 두 가지 모드가 있어요.'), h('small.muted', S.meta.ecDone ? '✅ 숲 복원 완료!' : '도전 과제 26개에 도전해 보세요')),
+        h('a.tile.arty.big', { href: '#/game/forestworld' }, h('span.chip.meta.tag', '3D · 오픈월드 어드벤처'), Eco.artBox('forestworld', '🌲', 'forest'), h('h3', '숲속탐험대 월드'), h('p', '내 캐릭터를 꾸미고 넓은 숲 월드로! 나무 위 마을을 오르고, 호수를 헤엄치고, 집라인을 타며 친구들의 부탁을 해결해요.')),
         h('a.tile.arty.big', { href: '#/game/vibe' }, h('span.chip.meta.tag', '바이브코딩'), Eco.artBox('vibe', '🪄', 'ai'), h('h3', '바이브 숲 스튜디오'), h('p', '말로 설명하면 숲 장면이 그려져요. AI 시대의 ‘말로 코딩하기’를 체험!'))),
       h('div.section-title', h('h2', '메타버스 플랫폼 체험 가이드'), h('span.muted.small', '직접 해 보는 외부 서비스 — 학교 정책과 계정 조건을 먼저 확인해요')),
       h('div.grid.g2', PLATFORMS.map(p => h('div.card', h('div.row.spread', h('h3', p.ic + ' ' + p.name), h('span.chip.meta', '체험 가이드')), h('p', p.desc), h('ul', p.facts.map(f => h('li', f))), p.tips.map(t => h('div.note.purple', '💡 ' + t)), h('div.link-list', p.links.map(l => ext(l[0], l[1])), p.inapp ? h('a', { href: p.inapp }, '➡ 이 앱의 연계 활동 열기') : null)))),
@@ -50,6 +50,9 @@
   }
 
   Eco.route('/meta/ecocraft', function () {
-    return h('div.fade-in', h('a.back', { href: '#/meta' }, '← 에코 메타버스'), h('h1.with-art', Eco.art('ecocraft', '🧊', 'title'), '에코크래프트'), h('p.muted', '시든 땅을 다시 숲으로! 쓰레기 줍기 → 풀 키우기 → 나무 심기 → 꽃·새집 → 동물 친구까지 생태계가 살아나요.'), Eco.ecocraft());
+    return h('div.fade-in', h('a.back', { href: '#/meta' }, '← 에코 메타버스'), h('h1.with-art', Eco.art('ecocraft', '🧊', 'title'), '에코크래프트'), Eco.ecocraft());
+  });
+  Eco.route('/meta/ecocraft-classic', function () {
+    return h('div.fade-in', h('a.back', { href: '#/meta/ecocraft' }, '← 새 에코크래프트'), h('h1.with-art', Eco.art('ecocraft', '🧊', 'title'), '예전 작은 숲'), Eco.ecocraftClassic());
   });
 })(window.Eco);

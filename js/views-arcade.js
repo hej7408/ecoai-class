@@ -11,7 +11,7 @@
     const cats = [['만들고 키우고 지키는 게임', ['ecotown', 'trashdefense', 'ecofarm', 'boat']], ['생태·관찰·실천', ['trash', 'ocean', 'foodweb', 'hide', 'carbon', 'aquafarm']], ['퀴즈·스토리', ['arena', 'onechance']], ['AI 리터러시 (생성형 AI·바이브코딩)', ['prompt', 'aitrainer', 'vibe', 'chatbot']]];
     return h('div.fade-in', Eco.hero('arcade', h('h1', '에코 놀이터'), h('p', '숲에서 배운 것을 게임으로 한 번 더! 게임마다 하루 한 번 XP를 받고, 최고 기록을 쌓아요.')),
       cats.map(([t, ids]) => h('div', h('div.section-title', h('h2', t)), h('div.grid.g3', ids.map(id => Eco.games[id]).filter(Boolean).map(card)))),
-      h('div.section-title', h('h2', '메타버스 게임')), h('div.grid.g3', h('a.tile.arty', { href: '#/meta/ecocraft' }, h('span.chip.meta.tag', '3D'), Eco.artBox('ecocraft', '🧊', 'meta'), h('h3', '에코크래프트'), h('p', '네모난 3D 세상에서 숲을 되살려요. (마인크래프트 느낌의 생태 복원 게임)')), card(Eco.games.forestworld)));
+      h('div.section-title', h('h2', '메타버스 게임')), h('div.grid.g3', h('a.tile.arty', { href: '#/meta/ecocraft' }, h('span.chip.meta.tag', '3D'), Eco.artBox('ecocraft', '🧊', 'meta'), h('h3', '에코크래프트'), h('p', '블록을 캐고 만들고 심으며 시든 섬을 되살리는 1인칭 생존·건축 게임!')), card(Eco.games.forestworld)));
   });
   Eco.route('/game/:id', function (id) {
     const g = Eco.games[id]; if (!g) return h('div.card', '게임을 찾을 수 없어요.');
