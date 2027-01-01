@@ -41,7 +41,7 @@
         h('div.card', h('div.row.spread', h('b', '전체 진행률'), h('span.chip.sun', pr.done + ' / ' + pr.total)), h('div.progress', h('span', { style: { width: pr.pct + '%' } })), h('div.small.muted', { style: { marginTop: '6px' } }, '프로그램을 마칠 때마다 XP와 도장을 받아요.')),
         h('div.grid', { style: { marginTop: '12px' } }, area('forest'), area('wood'), area('nature')),
         h('div.card', { style: { marginTop: '12px' } }, h('b', '🍂 계절별로 골라 하기'), seasonRow),
-        h('div.row', { style: { marginTop: '12px' } }, h('a.btn.alt', { href: '#/read/page002' }, '📖 원본 전자책으로 보기'), h('a.btn.alt', { href: '#/map' }, '🗺️ 경기도 숲체험 지도'), h('a.btn.alt', { href: '#/read/page048' }, '🏞️ 원본 숲체험기관 쪽'), h('a.btn.ai', { href: '#/aiplay' }, '🤖 AIplay 심화체험')))));
+        h('div.row', { style: { marginTop: '12px' } }, h('a.btn.alt', { href: '#/read/page002' }, '📖 원본 전자책으로 보기'), h('a.btn.alt', { href: '#/map' }, '🗺️ 전국 숲체험 지도'), h('a.btn.alt', { href: '#/read/page048' }, '🏞️ 원본 숲체험기관 쪽'), h('a.btn.ai', { href: '#/aiplay' }, '🤖 AIplay 심화체험')))));
   });
 
   /* ---------- 영역별 목록 ---------- */

@@ -29,7 +29,7 @@
     { id: 'vibe', ic: '🪄', n: '바이브 코더', d: '바이브 숲 미션 성공', t: S => Object.keys(S.meta).some(k => /^vm\d/.test(k)) },
     { id: 'story', ic: '🐢', n: 'ONE CHANCE 수호자', d: '스토리 4개 완료', t: S => Object.keys(S.stories).length >= 4 },
     { id: 'visit5', ic: '📌', n: '숲체험 탐방가', d: '숲체험 장소 5곳 다녀오기', t: S => Object.keys(S.meta.visits || {}).length >= 5 },
-    { id: 'visit15', ic: '🧭', n: '경기도 숲 여행가', d: '숲체험 장소 15곳 다녀오기', t: S => Object.keys(S.meta.visits || {}).length >= 15 },
+    { id: 'visit15', ic: '🧭', n: '전국 숲 여행가', d: '숲체험 장소 15곳 다녀오기', t: S => Object.keys(S.meta.visits || {}).length >= 15 },
     { id: 'lvl4', ic: '🌳', n: '어린나무 레벨', d: 'Lv.4 달성', t: S => Eco.store.levelInfo(S.xp).level >= 4 },
     { id: 'lvl7', ic: '🌏', n: '지구지킴이', d: 'Lv.7 달성', t: S => Eco.store.levelInfo(S.xp).level >= 7 }
   ];

@@ -192,6 +192,7 @@ table.t{width:100%;border-collapse:collapse}table.t td,table.t th{padding:7px 9p
 /* 경기도 숲체험 지도 */
 .fm-icon{background:none;border:0}
 .fm-pin{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid #2f8f4e;display:grid;place-items:center;font-size:18px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative;transition:transform .12s}
+.fm-bubble{width:52px;height:52px;border-radius:50%;background:#1f6b45;color:#fff;border:3px solid #fff;display:grid;place-content:center;text-align:center;font:700 13px/1.15 var(--font);box-shadow:0 2px 8px rgba(0,0,0,.35)}.fm-bubble b{font-size:13px;white-space:nowrap;letter-spacing:-.06em}.fm-bubble:hover{background:#2f9e58}.fm-regs{margin-bottom:0}.fm-regs button{padding:4px 12px}
 .fm-pin:hover{transform:scale(1.18)}
 .fm-pin.got{background:#e5f7d6}
 .fm-pin i{position:absolute;right:-6px;top:-7px;background:#2f8f4e;color:#fff;border-radius:50%;width:16px;height:16px;font-size:11px;font-style:normal;display:grid;place-items:center;border:2px solid #fff}

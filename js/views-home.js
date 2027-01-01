@@ -76,7 +76,7 @@
         tile('#/meta', '🧊', '에코 메타버스', '3D 에코크래프트 + 마인크래프트 에듀케이션·로블록스·젭·딜라이트엑스 체험 가이드', { art: 'meta', tone: 'meta', tag: 'META', tagc: '.meta' }),
         tile('#/game/onechance', '🐢', 'ONE CHANCE 스토리', '해양·생물·토양·기후 4가지 환경 스토리 챌린지 (입상 연구 모티브)', { art: 'onechance', tone: 'sea', tag: '입상작 모티브', tagc: '.sun' }),
         tile('#/game/carbon', '📅', '탄소중립 e캘린더', '매일 실천을 체크하고 나무를 키워요 (입상 연구 모티브)', { art: 'carbon', tone: 'forest', tag: '입상작 모티브', tagc: '.sun' }),
-        tile('#/map', '🗺️', '경기도 숲체험 지도', '수목원·자연휴양림·유아숲체험원·생태공원 ' + (Eco.FOREST_MAP ? Eco.FOREST_MAP.length : 60) + '곳을 지도에서 찾고 다녀온 곳에 도장!', { art: 'map', tone: 'nature', tag: '지도', tagc: '.sun' }),
+        tile('#/map', '🗺️', '전국 숲체험 지도', '수목원·자연휴양림·유아숲체험원·생태공원 ' + (Eco.FOREST_MAP ? Eco.FOREST_MAP.length : 60) + '곳을 지도에서 찾고 다녀온 곳에 도장!', { art: 'map', tone: 'nature', tag: '지도', tagc: '.sun' }),
         tile('#/passport', '🏅', '내 탐험 여권', '도장·배지·기록을 모아 보고 학급용 기록을 저장해요', { art: 'passport', tone: 'forest' })),
 
       h('div.card', { style: { marginTop: '22px' } }, h('div.row.spread', h('div', h('b', '📘 이 자료에 대해'), h('div.small.muted', '2024 제71회 경기도교육자료전 실과 분야 3등급 입상작 · 박경환·황의준(연천 군남초)')), h('a.btn.alt', { href: '#/about' }, '설명서 요약 보기')))

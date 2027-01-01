@@ -53,7 +53,7 @@
 | 입상작 모티브 | ONE CHANCE 스토리, 탄소중립 e캘린더, 곤충과 숨바꼭질 (선행 연구 참고, 콘텐츠는 새로 제작) | `js/games-*.js` |
 | 에코 놀이터 | 분리배출·바다를 구해줘·먹이그물·사계절 카드·퀴즈 아레나·프롬프트 연구소·AI 트레이너·바이브 숲 스튜디오·숲 해설사 에코봇 | `js/games-*.js` |
 | 메타버스 | 3D **에코크래프트**(Three.js) + 마인크래프트 에듀케이션·로블록스·젭·딜라이트엑스·헬로메이플 체험 가이드 | `js/ecocraft-world.js`(지형·블록·빛) · `js/ecocraft.js`(게임) · `css/ecocraft.css`, `js/views-meta.js` |
-| 숲체험 지도 | 원본 ‘경기도 숲체험기관’ 23곳 + 자연휴양림·식물원·생태공원 등 37곳(총 60곳)을 Leaflet+OpenStreetMap 지도에 표시. 마우스 올리면 이름·웹링크, ‘가 봤어요’ 도장과 XP. 데이터 수정: `js/data-forests.js` (`approx:1`=대략 위치, 링크가 네이버 지도 검색이면 공식 홈페이지 미확인) | `js/data-forests.js`, `js/views-map.js` |
+| 숲체험 지도 | 전국 16개 시·도 234곳(경기도 60곳, 그중 원본 전자책 23곳 포함)을 Leaflet+OpenStreetMap 지도에 표시. 전국을 볼 때는 지역별 묶음, 확대하면 장소별 표시. 마우스 올리면 이름·웹링크, ‘가 봤어요’ 도장과 XP. 데이터 수정: 경기도 `js/data-forests.js`, 다른 시·도 `js/data-forests-kr.js` (`approx:1`=대략 위치, 링크가 네이버 지도 검색이면 공식 홈페이지 미확인) | `js/data-forests.js`, `js/views-map.js` |
 | 게이미피케이션 | XP·레벨(씨앗→지구지킴이)·연속 출석·배지 25종·도장 여권·일일 보너스·인증서 | `js/store.js`, `js/views-passport.js` |
 
 ## 파일 구조
